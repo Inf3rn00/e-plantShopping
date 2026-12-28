@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
-import addItem from '/.CartSlice';
+import { addItem } from './CartSlice';
 import CartItem from './CartItem';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
@@ -257,7 +257,7 @@ function ProductList({ onHomeClick }) {
     const handleAddToCart = (product) => {
        dispatch(addItem(product)); // Dispatch the action to add the product to the cart (Redux action)
 
-  setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
+      setAddedToCart((prevState) => ({ // Update the local state to reflect that the product has been added
     ...prevState, // Spread the previous state to retain existing entries
     [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
   }));  
