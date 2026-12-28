@@ -20,6 +20,21 @@ body {
     align-items: center;
     font-size: 20px;
 }
+.cart { position: relative; }
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 14px;
+}
+.product-button:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
 
 .navbar .ul {
     display: flex;
