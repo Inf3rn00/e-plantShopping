@@ -3,6 +3,7 @@ import './ProductList.css'
 import { addItem } from './CartSlice';
 import CartItem from './CartItem';
 import { useSelector, useDispatch } from 'react-redux';
+const dispatch = useDispatch();
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
@@ -305,7 +306,7 @@ function ProductList({ onHomeClick }) {
           <div className="product-title">{plant.name}</div> {/* Display plant name */}
           {/* Display other plant details like description and cost */}
           <div className="product-description">{plant.description}</div> {/* Display plant description */}
-          <div className="product-cost">${plant.cost}</div> {/* Display plant cost */}
+          <div className="product-cost">{plant.cost}</div> {/* Display plant cost */}
           <button
   className="product-button"
   onClick={() => handleAddToCart(plant)}
