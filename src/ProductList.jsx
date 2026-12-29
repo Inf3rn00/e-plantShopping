@@ -3,11 +3,14 @@ import './ProductList.css'
 import { addItem } from './CartSlice';
 import CartItem from './CartItem';
 import { useSelector, useDispatch } from 'react-redux';
-const dispatch = useDispatch();
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({});
+    const cart = useSelector(state => state.cart.items);
+    const dispatch = useDispatch();
+
+
 
     const plantsArray = [
         {
@@ -264,7 +267,6 @@ function ProductList({ onHomeClick }) {
     [product.name]: true, // Set the current product's name as a key with value 'true' to mark it as added
   }));  
     }
-    const cart = useSelector(state => state.cart.items);
     const calculateTotalQuantity = () => {
         return cart.reduce((total, item) => total + item.quantity, 0);
       };
